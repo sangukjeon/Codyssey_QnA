@@ -814,7 +814,7 @@
           <summary>자주 묻는 질문 <span class="n">${faqs.length}개</span></summary>
           <ul class="link-list">${faqs.map((f) => `<li><a href="#faq/${f.id}">${ICON.chevR}<span${rd(`f${f.id}`)}>${esc(f.q)}${READ_NOTE}</span></a></li>`).join("")}</ul>
         </details>` : ""}
-        <p class="ev-note ev-sec">달력에는 행사 공지, 11월 운영 일정표, 시험 · 마감 일정을 합쳐 놓았습니다(같은 날 같은 일은 한 번만). 운영진 추가 시간은 공지로 확인된 일정에만 적었고, 담당자 닉네임은 아직 모으는 중입니다.</p>
+        <p class="ev-note ev-sec">달력에는 ${CALENDAR.some((x) => x.origins.includes("ops")) ? "행사 공지, 운영 일정표, 시험 · 마감 일정을" : "행사 공지와 시험 · 마감 일정을"} 합쳐 놓았습니다(같은 날 같은 일은 한 번만). 운영진 추가 시간은 공지로 확인된 일정에만 적었고, 담당자 닉네임은 아직 모으는 중입니다.</p>
       </div>`;
 
     const q = $("#evQ"), qClear = $("#evQClear");
