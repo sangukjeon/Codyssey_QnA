@@ -243,7 +243,13 @@
     GB: "AI 네이티브 과정 교육시설 이용 가이드북",
     "OT+GB": "오리엔테이션 자료 + AI 네이티브 과정 가이드북",
     EXAM: "시험 기능 학습자 가이드",
-    EVENTS: "디스코드 allinone-취창업-및-행사 채널",
+    EVENTS: "디스코드 allinone-취창업정보-및-행사소식 채널",
+    GUIDE: "본과정 안내자료 (12월 9일)",
+    "OT+GUIDE": "오리엔테이션 자료 + 본과정 안내자료",
+    "GUIDE+GB": "본과정 안내자료 + AI 네이티브 과정 가이드북",
+    UNIFIED: "디스코드 통합-공지사항 채널",
+    FACIL: "디스코드 allinone-퍼실리테이터 채널",
+    CLUB: "디스코드 allinone-소모임-및-동아리 채널",
   };
   const sourceName = (k) => SOURCES[k] || "디스코드 allinone-공지사항 채널";
 
