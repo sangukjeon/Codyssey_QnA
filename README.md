@@ -185,7 +185,7 @@ node tests/calendar-test.js   # 같은 날 같은 일이 한 번만 나오는지
 질문·키워드나 매칭 방식(`js/matcher.js`)을 고친 뒤에는 맞히는 비율을 확인해 주세요.
 
 ```bash
-node tests/chatbot-eval.js                # 조정용 질문 145개 (직접 만든 문장)
+node tests/chatbot-eval.js                # 조정용 질문 146개 (직접 만든 문장)
 node tests/chatbot-eval.js holdout        # 확인용 질문 40개 (직접 만든 문장)
 node tests/chatbot-eval.js real           # 실제 디스코드 문의 문장 161개 (조정에 사용)
 node tests/chatbot-eval.js real-holdout   # 실제 문의 문장 30개 (조정에 쓰지 않음 — 진짜 실력)
