@@ -48,20 +48,25 @@ check("종류는 모두 정해진 것 중 하나", CAL.filter((x) => !kinds.incl
 // 출처 (R2 · R3)
 check("운영표에서 온 일정마다 '11월 운영 일정' 공지 링크", CAL.filter((x) => x.origins.includes("ops") && !x.links.some((l) => l.href === `#notice/${OPS_SOURCE}`)).map((x) => x.title), []);
 check("11/20 시험: 참석자 명단 공지가 먼저, 운영표 공지가 다음", exam20.links.map((l) => l.href), ["#notice/22", `#notice/${OPS_SOURCE}`]);
-check("12/31 사물함 마감은 질문 16으로 이어짐", day("2026-12-31").map((x) => [x.title, x.links.map((l) => l.href)]), [["사물함 비우기 마감", ["#faq/16"]]]);
+check("12/31 사물함 마감은 질문 16으로 이어짐", day("2026-12-31").filter((x) => /사물함/.test(x.title)).map((x) => [x.title, x.links.map((l) => l.href)]), [["사물함 비우기 마감", ["#faq/16"]]]);
+check("12/31 은 사물함 마감과 12월 장학금 산정 마감, 서로 다른 일", day("2026-12-31").map((x) => [x.title, x.links.map((l) => l.href)]), [["사물함 비우기 마감", ["#faq/16"]], ["12월 장학금 산정 마감", ["#notice/29"]]]);
+check("사이렌 기한(2027-06-08)은 공지 26으로 이어짐", day("2027-06-08").map((x) => [x.kind, x.title, x.links.map((l) => l.href)]), [["deadline", "AI 도구학습 사이렌 기한", ["#notice/26"]]]);
 
 // 예정 추가 시간 (R3)
 check("11/18: 설명회 +1, 네트워킹 +2 (시작 시각 순)", day("2026-11-18").map((x) => [x.kind, x.extra]), [["seminar", 1], ["network", 2]]);
 check("11/20 시험 +3", exam20.extra, 3);
 check("11월 예정 추가 시간 합계 6시간", Calendar.extraTotal(nov), 6);
-check("추가 시간이 적힌 일정은 셋뿐 — 나머지는 0 (지어내지 않음)", CAL.filter((x) => x.extra).length, 3);
-check("12월 합계 0", Calendar.extraTotal(Calendar.inMonth(CAL, "2026-12")), 0);
+check("추가 시간이 적힌 일정은 여섯뿐 (11월 셋 · 12월 셋) — 나머지는 0 (지어내지 않음)", CAL.filter((x) => x.extra).length, 6);
+check("12월 예정 추가 시간 합계 12시간 (발대식 8 + 네트워킹 2 + 특강 2)", Calendar.extraTotal(Calendar.inMonth(CAL, "2026-12")), 12);
+check("12/12 발대식 · 체육대회: 특별 행사, 13시 시작, +8, 행사 공지 31로 이어짐", day("2026-12-12").map((x) => [x.kind, x.time, x.extra, x.links.map((l) => l.href)]), [["special", "13:00~16:30", 8, ["#notice/31"]]]);
+check("12/16: 네트워킹(+2)과 특강 신청 마감은 서로 다른 일 (시각이 있는 네트워킹이 먼저)", day("2026-12-16").map((x) => [x.kind, x.extra]), [["network", 2], ["deadline", 0]]);
+check("AICE 시험은 1/8 · 1/9 하루에 하나씩, 추가 시간은 응시한 날 하루만 받으므로 달력에 넣지 않음", ["2027-01-08", "2027-01-09"].map((d) => day(d).map((x) => [x.kind, x.extra])), [[["exam", 0]], [["exam", 0]]]);
 
 // 담당자 (R4) — 아직 모으지 않았다
 check("실제 자료에는 담당자 닉네임이 아직 없음", Calendar.owners(CAL), []);
 
 // 달 (R1)
-check("일정이 있는 달", Calendar.months(CAL), ["2026-11", "2026-12"]);
+check("일정이 있는 달", Calendar.months(CAL), ["2026-11", "2026-12", "2027-01", "2027-06"]);
 const grid = Calendar.monthGrid("2026-11");
 check("2026년 11월: 5주, 30일, 1일은 일요일 칸", [grid.length, grid.flat().filter(Boolean).length, grid[0][0]], [5, 30, "2026-11-01"]);
 check("11월 20일은 금요일 칸", grid.map((w) => w.indexOf("2026-11-20")).find((i) => i >= 0), 5);
@@ -78,7 +83,7 @@ check("칸 안 짧은 이름", [Calendar.shortTitle("입학연수과정 시험 3
 
 // 종류로 거르기 (R5)
 const kindName = (id) => ([...EVENT_KINDS, ...SCHEDULE_KINDS].find((k) => k.id === id) || {}).name || "";
-check("종류: 시험 3개", Calendar.filter(CAL, { kind: "exam" }, kindName).map((x) => x.date), ["2026-11-06", "2026-11-13", "2026-11-20"]);
+check("종류: 시험 5개 (입학연수 3 + AICE 이틀)", Calendar.filter(CAL, { kind: "exam" }, kindName).map((x) => x.date), ["2026-11-06", "2026-11-13", "2026-11-20", "2027-01-08", "2027-01-09"]);
 check("찾기: '간식' 3개 · '컨퍼런스홀' 1개", [Calendar.filter(CAL, { q: "간식" }, kindName).length, Calendar.filter(CAL, { q: "컨퍼런스홀" }, kindName).length], [3, 1]);
 
 /* ---------- 2) 보기 자료 (실제 자료에 아직 없는 경우) ---------- */
