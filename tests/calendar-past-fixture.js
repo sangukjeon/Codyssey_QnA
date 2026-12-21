@@ -1,6 +1,8 @@
 /*
  * 지난 일정 고정 자료 — tests/calendar-test.js 에서만 쓴다 (화면에는 나오지 않는다)
- * 입학연수과정 일정(11월 운영표 · 주간 시험 · Term-Project)과 12월 12일 발대식은 기간이 지나 12월 13일에 js/data.js 에서 지웠다.
+ * 입학연수과정 일정(11월 운영표 · 주간 시험 · Term-Project)과 12월 12일 발대식은 기간이 지나 12월 13일에,
+ * 12월 16일 네트워킹 · 12월 18일 전문가 특강(과 그 신청 마감)은 12월 21일에 js/data.js 에서 지웠다.
+ * (12월 행사의 담당자 닉네임은 data.js 에 'CodesseyDJ_타마마'로 잘못 적혀 있던 것을 디스코드 표기대로 고쳐 옮겼다.)
  * 운영표 · 행사 공지 · 시험과 마감을 한데 합치는 경우(같은 날 같은 일 하나로, 출처 순서, 추가 시간)는 이 자료로 계속 확인한다.
  * 지우기 전 js/data.js 에서 달력에 쓰는 칸만 그대로 옮겼다: 공지는 id · title · event, 질문은 id · q (사람 이름 없음).
  */
@@ -15,6 +17,8 @@ module.exports = {
     { id: 25, title: "Term-Project 진행 및 중도 이탈 안내 (11월 23일 오전 9시 기준)" },
     { id: 27, title: "본과정 학습 시작 안내 ('학습 시작하기'를 꼭 눌러 주세요)" },
     { id: 31, title: "올인원 조인업: 본과정 발대식 및 체육대회 (12월 12일)", event: { kind: "special", name: "올인원 조인업 (발대식 · 체육대회)", date: "2026-12-12", time: "13:00~16:30", place: "KT대전인재개발원 체육관", extra: "8시간" } },
+    { id: 32, title: "AI 올인원 제2회 교육생 네트워킹 (12월 16일 · 신청 12월 14일 13시까지)", event: { kind: "network", name: "제2회 교육생 네트워킹", date: "2026-12-16", time: "17:00~19:00", place: "월평동 3층 컨퍼런스룸", extra: "2시간", owner: "CodysseyDJ_타마마" } },
+    { id: 33, title: "AI 올인원 제2회 전문가 특강 (12월 18일 · 신청 12월 16일 13시까지)", event: { kind: "seminar", name: "제2회 전문가 특강", date: "2026-12-18", time: "10:00~12:00", place: "월평동 3층 컨퍼런스룸", extra: "2시간", owner: "CodysseyDJ_타마마" } },
   ],
   faqs: [
     { id: 21, q: "시험은 몇 시에 보나요?" },
@@ -30,6 +34,8 @@ module.exports = {
     { date: "2026-11-27", kind: "ops", title: "Term-Project 평가", notice: 25 },
     { date: "2026-11-27", kind: "deadline", title: "입학연수과정 종료", sub: "장학금 출입 시간(80시간)도 이날까지 셉니다", notice: 12 },
     { date: "2026-12-09", kind: "ops", title: "AI 올인원 본과정 시작", sub: "'학습 시작하기'를 눌러야 미션 시작 · 평가 요청 가능", notice: 27 },
+    { date: "2026-12-14", kind: "deadline", title: "제2회 교육생 네트워킹 신청 마감", sub: "13:00까지 · LMS · 선착순 80명", owner: "CodysseyDJ_타마마", notice: 32 },
+    { date: "2026-12-16", kind: "deadline", title: "제2회 전문가 특강 신청 마감", sub: "13:00까지 · LMS · 선착순 100명", owner: "CodysseyDJ_타마마", notice: 33 },
   ],
   // 11월 운영표 (OPS_SCHEDULE)
   ops: [
