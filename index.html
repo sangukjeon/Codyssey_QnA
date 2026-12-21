@@ -22,7 +22,7 @@
   <meta property="og:image:alt" content="코디세이 Q&amp;A 허브 — 공지, 자주 묻는 질문, 시험 안내를 한곳에서">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-  <link rel="stylesheet" href="css/style.css?v=20261213-4">
+  <link rel="stylesheet" href="css/style.css?v=20261221-1">
   <script>
     // 저장해 둔 '글자 크게'를 화면을 그리기 전에 적용 (깜빡임 방지)
     try { if (localStorage.getItem("qna-text-size") === "large") document.documentElement.classList.add("text-lg"); } catch (e) {}
@@ -42,6 +42,7 @@
         <nav class="tabs" aria-label="메뉴">
           <a class="tab" href="#home" data-tab="board">공지사항</a>
           <a class="tab" href="#event" data-tab="event">이벤트<span class="tab-badge" id="evBadge" hidden></span></a>
+          <a class="tab tab-ext" href="https://passionwoo.github.io/nimodi/" target="_blank" rel="noopener" id="nimodiLink">니모디<svg class="tab-ext-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8"/></svg><span class="sr-only">, 내 자리 공유, 새 탭</span></a>
         </nav>
         <button class="head-search" type="button" id="headSearch" aria-label="검색창으로 이동">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
@@ -134,11 +135,11 @@
 
   <!-- 방문 통계: Umami (쿠키 없음, 개인 식별 안 함). 실제 사이트 주소에서만 수집 -->
   <script defer id="umami-script" src="https://cloud.umami.is/script.js" data-website-id="78b52595-de22-4f75-b92c-4f10ca1a968a" data-auto-track="false" data-domains="sangukjeon.github.io"></script>
-  <script src="js/analytics.js?v=20261213-4"></script>
-  <script src="js/data.js?v=20261213-4"></script>
-  <script src="js/matcher.js?v=20261213-4"></script>
-  <script src="js/calendar.js?v=20261213-4"></script>
-  <script src="js/app.js?v=20261213-4"></script>
+  <script src="js/analytics.js?v=20261221-1"></script>
+  <script src="js/data.js?v=20261221-1"></script>
+  <script src="js/matcher.js?v=20261221-1"></script>
+  <script src="js/calendar.js?v=20261221-1"></script>
+  <script src="js/app.js?v=20261221-1"></script>
   <script>
     // 설치(앱으로 추가) 지원용 서비스 워커 — 캐시는 하지 않는다
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

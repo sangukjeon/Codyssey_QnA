@@ -237,6 +237,10 @@
     if (t.dataset.tab === tab) t.setAttribute("aria-current", "page"); else t.removeAttribute("aria-current");
   });
 
+  // 니모디(교육장 자리 공유, 다른 사이트)로 나간 횟수
+  const nimodi = document.getElementById("nimodiLink");
+  if (nimodi) nimodi.addEventListener("click", () => Analytics.event("nimodi"));
+
   // 공지 출처 표시
   const SOURCES = {
     OT: "입학연수과정 오리엔테이션 자료 (10월 28일)",

@@ -115,6 +115,9 @@ main:focus { outline: none; }
 /* 이벤트 옆: 가장 가까운 일정까지 남은 날 */
 .tab-badge { display: inline-flex; align-items: center; height: 20px; padding: 0 6px; border-radius: var(--r-150); background: var(--primary); color: var(--white); font-size: 12px; line-height: 1; font-weight: 700; }
 .tab-badge[hidden] { display: none; }
+/* 니모디: 다른 사이트(새 탭)로 가는 메뉴 — 바깥으로 나가는 화살표로 구분 */
+.tab-ext { gap: 2px; }
+.tab-ext-icon { flex: none; }
 /* 휴대폰: 메뉴는 로고 줄 아래 한 줄로 */
 @media (max-width: 719px) {
   .brand-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: 52px 44px; height: auto; }
