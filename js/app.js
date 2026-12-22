@@ -239,7 +239,18 @@
 
   // 니모디(교육장 자리 공유, 다른 사이트)로 나간 횟수
   const nimodi = document.getElementById("nimodiLink");
-  if (nimodi) nimodi.addEventListener("click", () => Analytics.event("nimodi"));
+  if (nimodi) nimodi.addEventListener("click", () => Analytics.event("nimodi", { from: "menu" }));
+  // 맨 위 안내 띠: 누르면 니모디로, ×를 누르면 닫고 이 브라우저에 기억
+  const stripLink = document.getElementById("nimodiStripLink");
+  if (stripLink) stripLink.addEventListener("click", () => Analytics.event("nimodi", { from: "strip" }));
+  const stripClose = document.getElementById("nimodiStripClose");
+  if (stripClose) stripClose.addEventListener("click", () => {
+    document.documentElement.classList.add("strip-off");
+    try { localStorage.setItem("qna-nimodi-strip", "closed"); } catch (e) { /* 저장 안 되면 이번 방문에만 숨김 */ }
+    Analytics.event("nimodi-strip-close");
+    const logo = document.querySelector(".logo");
+    if (logo) logo.focus();   // 닫은 단추가 사라지니 다음 자리(로고)로 초점을 옮긴다
+  });
 
   // 공지 출처 표시
   const SOURCES = {
